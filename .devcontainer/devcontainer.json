@@ -1,0 +1,46 @@
+{
+	"name": "Node.js Web App with Codex",
+	"build": {
+		"dockerfile": "Dockerfile"
+	},
+
+	"workspaceFolder": "/workspaces/golang-devcontainer-test",
+
+	"features": {
+		"ghcr.io/devcontainers/features/common-utils:2": {
+			"installZsh": true,
+			"installOhMyZsh": true
+		}
+	},
+
+	"forwardPorts": [8980],
+
+	"postCreateCommand": "npm install",
+
+	"postStartCommand": "mkdir -p ~/.config/codex && echo '{\"apiKey\":\"'$OPENAI_API_KEY'\"}' > ~/.config/codex/config.json",
+
+	"remoteEnv": {
+		"OPENAI_API_KEY": "${localEnv:OPENAI_API_KEY}",
+		"OPENAI_KEY": "${localEnv:OPENAI_API_KEY}"
+	},
+
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"dbaeumer.vscode-eslint",
+				"esbenp.prettier-vscode",
+				"ms-vscode.makefile-tools"
+			],
+			"settings": {
+				"editor.formatOnSave": true,
+				"editor.defaultFormatter": "esbenp.prettier-vscode"
+			}
+		}
+	},
+
+	"mounts": [
+		"source=${localEnv:HOME}/.config,target=/home/vscode/.config,type=bind,consistency=cached"
+	],
+
+	"remoteUser": "vscode"
+}
